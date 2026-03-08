@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>All Products</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body data-page="products">
+    <header class="top-nav">
+      <h1>Product Inventory</h1>
+      <nav>
+        <a href="index.html">Dashboard</a>
+        <a href="add-company.html">Add Company</a>
+        <a href="add-product.html">Add Product</a>
+        <a href="products.html">All Products</a>
+        <a href="company-profile.html">Company Profiles</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <h2>All Products</h2>
+
+        <label for="globalSearch">Global Search (Company or Product)</label>
+        <input id="globalSearch" type="text" placeholder="Search by company name or product name" />
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Created</th>
+                <th>Last Edited</th>
+                <th>Company</th>
+                <th>Product Name</th>
+                <th>Box Price</th>
+                <th>Pieces</th>
+                <th>Price per Piece</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="productsTableBody"></tbody>
+          </table>
+        </div>
+        <p id="productsMessage" class="message"></p>
+      </section>
+
+      <section class="card" id="editProductCard">
+        <h2>Edit Product</h2>
+        <form id="editProductForm">
+          <input id="editProductId" type="hidden" />
+
+          <label for="editProductCompanySearch">Company (Searchable)</label>
+          <input id="editProductCompanySearch" list="editProductCompanyList" required />
+          <datalist id="editProductCompanyList"></datalist>
+          <input id="editProductCompanyId" type="hidden" />
+
+          <label for="editProductName">Product Name</label>
+          <input id="editProductName" type="text" required />
+
+          <label for="editBoxPrice">Box/Carton Price</label>
+          <input id="editBoxPrice" type="number" min="0" step="0.01" required />
+
+          <label for="editPiecesPerBox">Pieces per Box</label>
+          <input id="editPiecesPerBox" type="number" min="1" step="1" required />
+
+          <label for="editPiecePrice">Price Per Piece</label>
+          <input id="editPiecePrice" type="number" step="0.0001" readonly />
+
+          <div class="inline-actions">
+            <button class="btn" type="submit">Update Product</button>
+            <button class="btn btn-muted" type="button" id="cancelProductEdit">Cancel Edit</button>
+          </div>
+        </form>
+        <p id="editProductMessage" class="message"></p>
+      </section>
+    </main>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inventory Dashboard</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body data-page="dashboard">
+    <header class="top-nav">
+      <h1>Product Inventory</h1>
+      <nav>
+        <a href="index.html">Dashboard</a>
+        <a href="add-company.html">Add Company</a>
+        <a href="add-product.html">Add Product</a>
+        <a href="products.html">All Products</a>
+        <a href="company-profile.html">Company Profiles</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <h2>Dashboard</h2>
+        <p>Manage inventory offline using LocalStorage.</p>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <p>Total Companies</p>
+            <h3 id="totalCompanies">0</h3>
+          </div>
+          <div class="stat-box">
+            <p>Total Products</p>
+            <h3 id="totalProducts">0</h3>
+          </div>
+          <div class="stat-box">
+            <p>Last Product Added</p>
+            <h3 id="lastProductAdded">N/A</h3>
+          </div>
+        </div>
+
+        <div class="actions-grid">
+          <a class="btn" href="add-company.html">Add Company</a>
+          <a class="btn" href="add-product.html">Add Product</a>
+          <a class="btn" href="products.html">All Products</a>
+          <a class="btn" href="company-profile.html">Company Profiles</a>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Data Backup & Restore</h2>
+        <div class="actions-grid">
+          <button id="backupBtn" class="btn" type="button">Backup Data</button>
+          <div class="restore-box">
+            <input id="restoreFile" type="file" accept=".json" />
+            <button id="restoreBtn" class="btn" type="button">Restore Data</button>
+          </div>
+        </div>
+        <p id="dashboardMessage" class="message"></p>
+      </section>
+    </main>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>

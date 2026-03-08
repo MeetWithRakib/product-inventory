@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add Company</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body data-page="add-company">
+    <header class="top-nav">
+      <h1>Product Inventory</h1>
+      <nav>
+        <a href="index.html">Dashboard</a>
+        <a href="add-company.html">Add Company</a>
+        <a href="add-product.html">Add Product</a>
+        <a href="products.html">All Products</a>
+        <a href="company-profile.html">Company Profiles</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <h2>Add / Edit Company</h2>
+        <form id="companyForm">
+          <input id="companyId" type="hidden" />
+
+          <label for="companyName">Company Name</label>
+          <input id="companyName" type="text" placeholder="Enter company name" required />
+
+          <label for="companyMobile">Mobile Number</label>
+          <input id="companyMobile" type="tel" placeholder="Enter mobile number" required />
+
+          <label for="companyAddress">Address (Optional)</label>
+          <input id="companyAddress" type="text" placeholder="Enter address" />
+
+          <label for="companyNote">Note (Optional)</label>
+          <input id="companyNote" type="text" placeholder="Enter note" />
+
+          <div class="inline-actions">
+            <button class="btn" type="submit" id="companySubmitBtn">Save Company</button>
+            <button class="btn btn-muted" type="button" id="companyCancelEdit">Cancel Edit</button>
+          </div>
+        </form>
+        <p id="companyMessage" class="message"></p>
+      </section>
+
+      <section class="card">
+        <h2>Company List</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Mobile</th>
+                <th>Address</th>
+                <th>Note</th>
+                <th>Total Products</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="companyTableBody"></tbody>
+          </table>
+        </div>
+        <p id="companyListMessage" class="message"></p>
+      </section>
+    </main>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
